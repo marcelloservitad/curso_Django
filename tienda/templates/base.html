@@ -1,0 +1,78 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="{% static 'css/estilos.css' %}">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <title> {% block title %} Mi tienda {% endblock %}</title>
+
+</head>
+<body>
+    <header>
+        
+        <h1>  Mi tienda Online</h1>
+
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+	<div class="container">
+    	<!-- Logo + nombre de la tienda -->
+    	<a class="navbar-brand" href="{% url 'lista_productos' %}">
+        	<img src="{% static 'img/logo.png' %}" alt="Logo" height="40" class="d-inline-block align-text-top">
+        	Mi Tienda
+    	</a>
+ 
+    	<!-- Botón para móvil -->
+    	<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        	<span class="navbar-toggler-icon"></span>
+    	</button>
+ 
+    	<!-- Enlaces de navegación -->
+    	<div class="collapse navbar-collapse" id="navbarNav">
+        	<ul class="navbar-nav me-auto">
+            	<li class="nav-item">
+                	<a class="nav-link" href="{% url 'lista_productos' %}">Inicio</a>
+            	</li>
+            	<li class="nav-item">
+                	<a class="nav-link" href="{% url 'lista_productos' %}">Productos</a>
+            	</li>
+            	<!-- Aquí puedes añadir más enlaces, por ejemplo: Contacto -->
+        	</ul>
+        	<!-- Buscador (ya lo tenías) -->
+        	<form class="d-flex" role="search" method="GET" action="{% url 'lista_productos' %}">
+            	<input class="form-control me-2" type="search" name="q" placeholder="Buscar productos..." aria-label="Buscar">
+            	<button class="btn btn-outline-success" type="submit">Buscar</button>
+        	</form>
+        	<!-- Login/Logout (ya lo tenías) -->
+        	<div class="ms-3">
+            	{% if user.is_authenticated %}
+                	<span class="text-light me-2">👋 Hola, {{ user.username }}</span>
+                	<a href="{% url 'logout' %}" class="btn btn-danger btn-sm">Cerrar sesión</a>
+            	{% else %}
+                	<a href="{% url 'login' %}" class="btn btn-primary btn-sm">Iniciar sesión</a>
+            	{% endif %}
+        	</div>
+    	</div>
+	</div>
+</nav>
+
+        {% include "ofertas.html"%}
+
+    </header>
+
+<main> 
+{% block content%}
+    
+{% endblock%}
+</main>
+<footer> 
+  <p>&copy; 2026 - Curso Django </p>
+
+</footer>
+
+</body>
+
+
+</html>

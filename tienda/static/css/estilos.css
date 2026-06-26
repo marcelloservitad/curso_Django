@@ -1,0 +1,33 @@
+header{
+    background-color: #343a40;
+    padding: 1rem 2rem;
+
+}
+
+header h1{
+    color: white;
+    margin: 0;
+    font-size: 1.5rem;
+
+
+}
+
+nav{
+    margin-top: 0.5rem;
+
+}
+
+nav a{
+    color: #f8f9fa;
+    text-decoration: none;
+    margin-right: 1rem;
+    font-weight: 500;
+
+}
+
+nav a:hover{
+    text-decoration: underline;
+    color: #ffc107;
+
+
+}

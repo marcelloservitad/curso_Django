@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+
+{% block title %}Todos los productos{% endblock %}
+
+
+{% block content %}
+<div class="container mt-4">
+    <h2>Nuestros productos</h2>
+    {% if query %}
+    <p class="alert alert-info">Resultados para: <strong>{{ query }}</strong> ({{ productos|length }} productos encontrados)</p>
+{% endif %}
+
+    {% if productos %}
+    <div class="row">
+        {% for producto in productos %}
+            {# Aquí va el HTML de cada producto #}
+
+
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="alert alert-warning">No se encontraron productos que coincidan con "{{ query }}".</div>
+{% endif %}
+
+    <div class="row">
+        {% for producto in productos %}
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                {% if producto.imagen %}
+                <img src="{{ producto.imagen.url }}" class="card-img-top" alt="{{ producto.nombre }}">
+                {% else %}
+                <img src="https://via.placeholder.com/300x200?text=Sin+imagen" class="card-img-top">
+                {% endif %}
+                <div class="card-body">
+                    <h5 class="card-title">{{ producto.nombre }}</h5>
+                    <p class="card-text">Precio: ${{ producto.precio }}</p>
+                    <p class="card-text">Stock: {{ producto.stock }}</p>
+                    <a href="{% url 'detalle_producto' producto.id %}" class="btn btn-primary">Ver detalles</a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
